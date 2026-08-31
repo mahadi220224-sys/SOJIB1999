@@ -1,0 +1,648 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday SOJIB ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    font-family:'Montserrat',sans-serif;
+    background:#03030a;
+    color:white;
+}
+
+/* ================= INTRO ================= */
+
+#intro{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+    background:
+      radial-gradient(circle at center,#25153c 0%,#090611 45%,#020207 100%);
+    transition:1.5s ease;
+}
+
+.intro-small{
+    font-size:12px;
+    letter-spacing:7px;
+    color:#d9c8ff;
+    opacity:0;
+    animation:fadeIn 2s .5s forwards;
+}
+
+.intro-title{
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(55px,12vw,125px);
+    margin:10px 0;
+    background:linear-gradient(90deg,#fff,#d8b4fe,#fff,#c084fc,#fff);
+    background-size:300%;
+    -webkit-background-clip:text;
+    color:transparent;
+    opacity:0;
+    animation:
+      fadeIn 2s 1s forwards,
+      shine 5s 2s linear infinite;
+}
+
+.intro-sub{
+    font-size:14px;
+    letter-spacing:4px;
+    color:#aaa2b9;
+    opacity:0;
+    animation:fadeIn 2s 1.7s forwards;
+}
+
+.start-btn{
+    margin-top:35px;
+    padding:15px 35px;
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:50px;
+    color:white;
+    background:rgba(255,255,255,.07);
+    backdrop-filter:blur(10px);
+    cursor:pointer;
+    letter-spacing:3px;
+    opacity:0;
+    animation:fadeIn 2s 2.5s forwards;
+    transition:.4s;
+}
+
+.start-btn:hover{
+    background:white;
+    color:#160d20;
+    transform:scale(1.07);
+}
+
+@keyframes fadeIn{
+    to{
+        opacity:1;
+    }
+}
+
+@keyframes shine{
+    0%{background-position:0%}
+    100%{background-position:300%}
+}
+
+/* ================= MAIN ================= */
+
+#main{
+    position:relative;
+    width:100%;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    transition:2s;
+    background:
+      radial-gradient(circle at 50% 35%,#30194b 0%,#10091a 35%,#03030a 75%);
+}
+
+#main.show{
+    opacity:1;
+}
+
+.glow{
+    position:absolute;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    background:#9b5de5;
+    filter:blur(150px);
+    opacity:.13;
+    animation:pulse 5s infinite alternate;
+}
+
+@keyframes pulse{
+    from{transform:scale(.8)}
+    to{transform:scale(1.2)}
+}
+
+/* ================= CARD ================= */
+
+.card{
+    position:relative;
+    z-index:10;
+    width:min(850px,92vw);
+    padding:50px 30px;
+    text-align:center;
+    border:1px solid rgba(255,255,255,.13);
+    border-radius:35px;
+    background:rgba(255,255,255,.045);
+    backdrop-filter:blur(20px);
+    box-shadow:
+      0 0 100px rgba(156,92,220,.16),
+      inset 0 0 50px rgba(255,255,255,.02);
+    transform:translateY(40px) scale(.95);
+    animation:cardShow 2s .3s forwards;
+}
+
+@keyframes cardShow{
+    to{
+        transform:translateY(0) scale(1);
+    }
+}
+
+.top-text{
+    font-size:11px;
+    letter-spacing:6px;
+    color:#bdb0ce;
+    margin-bottom:15px;
+}
+
+.name{
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(65px,13vw,125px);
+    line-height:1;
+    background:linear-gradient(
+      90deg,
+      #ffffff,
+      #d8b4fe,
+      #ffffff,
+      #b983ff,
+      #ffffff
+    );
+    background-size:300%;
+    -webkit-background-clip:text;
+    color:transparent;
+    animation:shine 5s linear infinite;
+    filter:drop-shadow(0 0 25px rgba(211,175,255,.3));
+}
+
+.happy{
+    margin-top:8px;
+    font-size:clamp(18px,4vw,30px);
+    font-weight:800;
+    letter-spacing:4px;
+}
+
+.line{
+    width:100px;
+    height:1px;
+    margin:25px auto;
+    background:linear-gradient(90deg,transparent,#d8b4fe,transparent);
+}
+
+/* ================= CAKE ================= */
+
+.cake{
+    position:relative;
+    width:210px;
+    height:150px;
+    margin:15px auto 20px;
+}
+
+.cake-bottom{
+    position:absolute;
+    bottom:5px;
+    left:15px;
+    width:180px;
+    height:55px;
+    border-radius:12px 12px 20px 20px;
+    background:linear-gradient(135deg,#6e3c8f,#b56be8);
+    box-shadow:0 15px 30px rgba(0,0,0,.4);
+}
+
+.cake-middle{
+    position:absolute;
+    bottom:50px;
+    left:28px;
+    width:154px;
+    height:48px;
+    border-radius:12px;
+    background:linear-gradient(135deg,#d49aff,#8e52bd);
+}
+
+.cream{
+    position:absolute;
+    bottom:91px;
+    left:35px;
+    width:140px;
+    height:18px;
+    border-radius:20px;
+    background:#fff;
+    box-shadow:0 0 15px rgba(255,255,255,.5);
+}
+
+.candle{
+    position:absolute;
+    bottom:105px;
+    left:98px;
+    width:14px;
+    height:43px;
+    border-radius:4px;
+    background:repeating-linear-gradient(
+      45deg,
+      white 0 6px,
+      #b96cff 6px 12px
+    );
+}
+
+.flame{
+    position:absolute;
+    bottom:143px;
+    left:96px;
+    width:19px;
+    height:28px;
+    border-radius:50% 50% 50% 50%;
+    background:#ffd166;
+    box-shadow:
+      0 0 10px #ffd166,
+      0 0 30px #ff9f1c,
+      0 0 60px #ff9f1c;
+    animation:flame .6s infinite alternate;
+}
+
+@keyframes flame{
+    from{transform:scale(.8) rotate(-4deg)}
+    to{transform:scale(1.15) rotate(5deg)}
+}
+
+/* ================= MESSAGE ================= */
+
+.message{
+    max-width:650px;
+    margin:auto;
+    color:#c6c0d0;
+    font-size:14px;
+    line-height:2;
+}
+
+.message strong{
+    color:#fff;
+}
+
+/* ================= BUTTON ================= */
+
+.celebrate{
+    margin-top:25px;
+    padding:14px 30px;
+    border-radius:50px;
+    border:1px solid rgba(255,255,255,.18);
+    background:linear-gradient(135deg,#7e3fb2,#a855f7);
+    color:#fff;
+    font-weight:600;
+    letter-spacing:1px;
+    cursor:pointer;
+    box-shadow:0 10px 35px rgba(168,85,247,.25);
+    transition:.35s;
+}
+
+.celebrate:hover{
+    transform:translateY(-4px) scale(1.04);
+    box-shadow:0 15px 45px rgba(168,85,247,.45);
+}
+
+/* ================= BALLOONS ================= */
+
+.balloon{
+    position:absolute;
+    bottom:-120px;
+    width:50px;
+    height:65px;
+    border-radius:50%;
+    opacity:.7;
+    z-index:3;
+    animation:balloonUp linear infinite;
+}
+
+.balloon:after{
+    content:"";
+    position:absolute;
+    top:62px;
+    left:50%;
+    width:1px;
+    height:100px;
+    background:rgba(255,255,255,.25);
+}
+
+.balloon:nth-child(1){
+    left:6%;
+    background:#a855f7;
+    animation-duration:14s;
+}
+
+.balloon:nth-child(2){
+    left:20%;
+    background:#ec4899;
+    animation-duration:17s;
+    animation-delay:2s;
+}
+
+.balloon:nth-child(3){
+    right:20%;
+    background:#60a5fa;
+    animation-duration:15s;
+    animation-delay:1s;
+}
+
+.balloon:nth-child(4){
+    right:6%;
+    background:#c084fc;
+    animation-duration:19s;
+    animation-delay:4s;
+}
+
+@keyframes balloonUp{
+    0%{
+        transform:translateY(0) rotate(-5deg);
+    }
+    50%{
+        transform:translateY(-55vh) rotate(5deg);
+    }
+    100%{
+        transform:translateY(-120vh) rotate(-5deg);
+    }
+}
+
+/* ================= PARTICLES ================= */
+
+.particle{
+    position:absolute;
+    width:2px;
+    height:2px;
+    border-radius:50%;
+    background:white;
+    opacity:.5;
+    animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:.1;transform:scale(.5)}
+    to{opacity:.9;transform:scale(1.5)}
+}
+
+/* ================= CONFETTI ================= */
+
+.confetti{
+    position:fixed;
+    top:-20px;
+    width:7px;
+    height:13px;
+    z-index:200;
+    animation:confettiFall 4s linear forwards;
+}
+
+@keyframes confettiFall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+        opacity:0;
+    }
+}
+
+.footer{
+    margin-top:22px;
+    font-size:9px;
+    letter-spacing:4px;
+    color:#716b7d;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:600px){
+
+    .card{
+        padding:35px 20px;
+    }
+
+    .message{
+        font-size:12px;
+        line-height:1.8;
+    }
+
+    .cake{
+        transform:scale(.8);
+        margin-top:0;
+        margin-bottom:0;
+    }
+
+    .top-text{
+        letter-spacing:3px;
+    }
+
+    .happy{
+        letter-spacing:2px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+
+<section id="intro">
+
+    <div class="intro-small">
+        A SPECIAL SURPRISE FOR
+    </div>
+
+    <div class="intro-title">
+        Sojib
+    </div>
+
+    <div class="intro-sub">
+        SOMEONE VERY SPECIAL
+    </div>
+
+    <button class="start-btn" onclick="openBirthday()">
+        OPEN YOUR SURPRISE ✨
+    </button>
+
+</section>
+
+
+<!-- MAIN -->
+
+<section id="main">
+
+    <div class="glow"></div>
+
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+
+    <div class="card">
+
+        <div class="top-text">
+            TODAY IS YOUR SPECIAL DAY
+        </div>
+
+        <div class="name">
+            Sojib
+        </div>
+
+        <div class="happy">
+            HAPPY BIRTHDAY 🎂
+        </div>
+
+        <div class="line"></div>
+
+        <!-- Cake -->
+
+        <div class="cake">
+
+            <div class="flame"></div>
+
+            <div class="candle"></div>
+
+            <div class="cream"></div>
+
+            <div class="cake-middle"></div>
+
+            <div class="cake-bottom"></div>
+
+        </div>
+
+        <div class="message">
+
+            Today is more than just another day...
+            <br>
+
+            It's the day a <strong>beautiful soul</strong>
+            came into this world.
+
+            <br><br>
+
+            May your smile always stay bright,
+            your dreams become reality,
+            and your life be filled with
+            <strong>love, happiness & success.</strong>
+
+            <br><br>
+
+            Keep shining, keep smiling,
+            and always be the amazing person you are. ❤️
+
+        </div>
+
+        <button class="celebrate" onclick="celebrate()">
+            🎉 CELEBRATE SOJIB
+        </button>
+
+        <div class="footer">
+            MADE WITH LOVE • JUST FOR SOJIB
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* OPEN SURPRISE */
+
+function openBirthday(){
+
+    const intro=document.getElementById("intro");
+    const main=document.getElementById("main");
+
+    intro.style.opacity="0";
+    intro.style.transform="scale(1.15)";
+
+    setTimeout(()=>{
+        intro.style.display="none";
+        main.classList.add("show");
+        createParticles();
+    },1200);
+}
+
+
+/* PARTICLES */
+
+function createParticles(){
+
+    for(let i=0;i<100;i++){
+
+        const p=document.createElement("div");
+
+        p.className="particle";
+
+        p.style.left=Math.random()*100+"vw";
+        p.style.top=Math.random()*100+"vh";
+        p.style.animationDelay=Math.random()*3+"s";
+
+        document.getElementById("main").appendChild(p);
+    }
+}
+
+
+/* CONFETTI */
+
+function celebrate(){
+
+    for(let i=0;i<180;i++){
+
+        const c=document.createElement("div");
+
+        c.className="confetti";
+
+        c.style.left=Math.random()*100+"vw";
+
+        c.style.animationDuration=
+            (2+Math.random()*4)+"s";
+
+        c.style.background=[
+            "#ffffff",
+            "#d8b4fe",
+            "#a855f7",
+            "#ec4899",
+            "#60a5fa",
+            "#facc15"
+        ][Math.floor(Math.random()*6)];
+
+        c.style.transform=
+            "rotate("+Math.random()*360+"deg)";
+
+        document.body.appendChild(c);
+
+        setTimeout(()=>{
+            c.remove();
+        },6000);
+    }
+
+    const btn=document.querySelector(".celebrate");
+
+    btn.innerHTML="💜 HAPPY BIRTHDAY SOJIB! 🎂";
+
+    setTimeout(()=>{
+
+        alert(
+        "🎂 HAPPY BIRTHDAY SOJIB! 🎉\n\n"+
+        "May your life always be filled with happiness, "+
+        "success and beautiful memories. ❤️"
+        );
+
+    },600);
+
+}
+
+</script>
+
+</body>
+</html>
+```
